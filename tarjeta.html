@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fernando Pinsker — Abogado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #070d1a;
+      --surface: #0f1829;
+      --surface2: #192236;
+      --border: #1e2d47;
+      --accent: #3b82f6;
+      --accent-dim: rgba(59,130,246,0.12);
+      --accent-border: rgba(59,130,246,0.25);
+      --wa: #22c55e;
+      --wa-hover: #16a34a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #4b6080;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      background-image: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59,130,246,0.08) 0%, transparent 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      max-width: 460px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.03),
+        0 32px 80px rgba(0,0,0,0.6),
+        0 0 60px rgba(59,130,246,0.05);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 44px 36px 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(160deg, #0f1f3d 0%, #0f1829 60%);
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 22px;
+    }
+
+    .photo-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 90deg, #3b82f6, #6366f1, #3b82f6);
+      opacity: 0.7;
+    }
+
+    .photo-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 3px solid var(--surface);
+    }
+
+    .photo-inner svg {
+      width: 46px;
+      height: 46px;
+      fill: var(--text-subtle);
+    }
+
+    .photo-inner .hint {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(59,130,246,0.88);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 4px 0;
+      text-align: center;
+    }
+
+    .firm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      color: #93c5fd;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+
+    .firm-pill svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+      opacity: 0.8;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin-bottom: 7px;
+    }
+
+    .role {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    .tagline {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.65;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-bottom: 16px;
+    }
+
+    /* ── SPECIALTY CARDS ── */
+    .specialties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sp-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      transition: border-color 0.2s;
+    }
+
+    .sp-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .sp-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .sp-icon.blue  { background: rgba(59,130,246,0.12); }
+    .sp-icon.indigo { background: rgba(99,102,241,0.12); }
+
+    .sp-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+
+    .sp-list {
+      list-style: none;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .sp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .sp-list li::before {
+      content: '›';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.5px;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 28px 32px 32px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .c-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .c-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--text-muted);
+    }
+
+    .c-info { flex: 1; min-width: 0; }
+
+    .c-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-subtle);
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+
+    .c-value {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-copy.ok {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 15px;
+      border-radius: 14px;
+      transition: background 0.18s, transform 0.12s;
+      box-shadow: 0 4px 24px rgba(34,197,94,0.25);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-wa:active { transform: translateY(0); }
+
+    .btn-wa svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 14px 32px;
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--text-subtle);
+      border-top: 1px solid var(--border);
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="photo-wrap">
+        <div class="photo-ring"></div>
+        <div class="photo-inner">
+          <!-- Reemplazá este SVG por <img src="foto.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+          </svg>
+          <span class="hint">+ Foto</span>
+        </div>
+      </div>
+
+      <div class="firm-pill">
+        <svg viewBox="0 0 24 24"><path d="M12 2L3 7v4c0 5.25 3.75 10.15 9 11.35C17.25 21.15 21 16.25 21 11V7L12 2z"/></svg>
+        Pinsker &amp; Pobor Abogados
+      </div>
+
+      <h1>Fernando Pinsker</h1>
+      <p class="role">Socio Fundador &nbsp;·&nbsp; Abogado</p>
+      <p class="tagline">
+        Defensa de trabajadores y víctimas.<br>
+        Del lado de quien más lo necesita.
+      </p>
+    </div>
+
+    <!-- ESPECIALIDADES -->
+    <div class="section">
+      <div class="section-label">Áreas de práctica</div>
+      <div class="specialties">
+
+        <div class="sp-card">
+          <div class="sp-icon blue">⚙️</div>
+          <div class="sp-title">Derecho Laboral</div>
+          <ul class="sp-list">
+            <li>Accidentes de trabajo</li>
+            <li>Despidos</li>
+            <li>Defensa del trabajador</li>
+          </ul>
+        </div>
+
+        <div class="sp-card">
+          <div class="sp-icon indigo">🚗</div>
+          <div class="sp-title">Derecho Civil</div>
+          <ul class="sp-list">
+            <li>Accidentes de tránsito</li>
+            <li>Defensa de víctimas</li>
+            <li>Daños y perjuicios</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="contact">
+      <div class="section-label">Contacto</div>
+
+      <!-- Email -->
+      <div class="contact-row">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div class="c-info">
+          <div class="c-label">Email</div>
+          <div class="c-value" id="email-val">fernando.pinsker@gmail.com.ar</div>
+        </div>
+        <button class="btn-copy" id="copy-btn" onclick="copyEmail()">Copiar</button>
+      </div>
+
+      <!-- WhatsApp -->
+      <div class="contact-row">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.25 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div class="c-info">
+          <div class="c-label">WhatsApp / Celular</div>
+          <div class="c-value">+54 11 6451-2609</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <a class="btn-wa"
+         href="https://wa.me/541164512609?text=Hola%20Fernando%2C%20me%20comunico%20desde%20tu%20tarjeta%20de%20presentaci%C3%B3n."
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.968-1.303A9.934 9.934 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.95 7.95 0 01-4.065-1.116l-.29-.173-3.006.787.801-2.925-.19-.3A7.944 7.944 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
+        </svg>
+        Escribime por WhatsApp
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      Pinsker &amp; Pobor Abogados &nbsp;·&nbsp; Buenos Aires
+    </div>
+
+  </div>
+
+  <script>
+    function copyEmail() {
+      const email = document.getElementById('email-val').textContent.trim();
+      const btn   = document.getElementById('copy-btn');
+      navigator.clipboard.writeText(email).then(() => {
+        btn.textContent = '✓ Copiado';
+        btn.classList.add('ok');
+        setTimeout(() => {
+          btn.textContent = 'Copiar';
+          btn.classList.remove('ok');
+        }, 2200);
+      }).catch(() => {
+        const el = document.createElement('textarea');
+        el.value = email;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        btn.textContent = '✓ Copiado';
+        btn.classList.add('ok');
+        setTimeout(() => {
+          btn.textContent = 'Copiar';
+          btn.classList.remove('ok');
+        }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>
